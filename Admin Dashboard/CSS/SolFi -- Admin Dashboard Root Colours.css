@@ -1,0 +1,35 @@
+* Base Styles & Variables */
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1e40af;
+    --accent-color: #3b82f6;
+    --text-color: #1f2937;
+    --text-light: #6b7280;
+    --bg-color: #ffffff;
+    --card-bg: #f9fafb;
+    --border-color: #e5e7eb;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --info-color: #3b82f6;
+}
+
+[data-theme="dark"] {
+    --primary-color: #60a5fa;
+    --secondary-color: #2563eb;
+    --accent-color: #3b82f6;
+    --text-color: #eaf1ff;
+    --text-light: #bfc7d1;
+    --bg-color: #10182a;
+    --card-bg: #18223a;
+    --border-color: #25304a;
+    --shadow: 0 4px 24px rgba(0,0,0,0.55);
+    --success-color: #34d399;
+    --warning-color: #fbbf24;
+    --danger-color: #f87171;
+    --info-color: #60a5fa;
+}
+
+
+  
