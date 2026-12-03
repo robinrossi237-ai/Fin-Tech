@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | De-Kini Market</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.css">
+    <link rel="stylesheet" href="admin.css">
+  
+  <style>
+  /* Base Admin Styles */
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1e40af;
+    --text-color: #1f2937;
+    --text-light: #6b7280;
+    --bg-color: #ffffff;
+    --card-bg: #f9fafb;
+    --border-color: #e5e7eb;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.admin-header {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.admin-header .logo h1 {
+    color: white;
+}
+
+.admin-header .nav-links li a {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.admin-header .nav-links li a:hover,
+.admin-header .nav-links li a.active {
+    color: white;
+}
+
+.admin-header .nav-links li a::after {
+    background-color: white;
+}
+
+.admin-badge {
+    background-color: white;
+    color: var(--primary-color);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
+}
+
+.admin-dashboard {
+    padding: 2rem 0;
+}
+
+.admin-balance {
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    margin-right: 1rem;
+    color: white;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background-color: var(--card-bg);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: rgba(37, 99, 235, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    color: var(--primary-color);
+}
+
+.stat-info span {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 0.25rem;
+}
+
+.stat-info strong {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.stat-info small {
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+/* Charts */
+.charts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.chart-container {
+    background-color: var(--card-bg);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    height: 300px;
+}
+
+/* Table Controls */
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.search-box {
+    position: relative;
+    width: 300px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+}
+
+.search-box input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.filter-controls select {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Tables */
+.table-responsive {
+    overflow-x: auto;
+    margin-bottom: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    font-weight: 600;
+    background-color: var(--card-bg);
+    position: sticky;
+    top: 0;
+}
+
+tr:hover {
+    background-color: rgba(37, 99, 235, 0.05);
+}
+
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.user-cell img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.status {
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status.active {
+    background-color: #D1FAE5;
+    color: #065F46;
+}
+
+.status.pending {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+.status.completed {
+    background-color: #DBEAFE;
+    color: #1E40AF;
+}
+
+.status.defaulted {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+/* Loan Management */
+.loan-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.loan-tab {
+    padding: 0.75rem 1.5rem;
+    background-color: transparent;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+}
+
+.loan-tab.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.loan-tab:not(.active):hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.loan-content {
+    display: none;
+}
+
+.loan-content.active {
+    display: block;
+}
+
+.loan-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.loan-card {
+    background-color: var(--bg-color);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease;
+}
+
+.loan-card:hover {
+    transform: translateY(-5px);
+}
+
+.loan-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.user-info img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-info h4 {
+    margin-bottom: 0.25rem;
+}
+
+.user-info p {
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+.loan-amount span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    text-align: right;
+}
+
+.loan-amount strong {
+    font-size: 1.25rem;
+    color: var(--primary-color);
+}
+
+.loan-details {
+    margin-bottom: 1.5rem;
+}
+
+.detail {
+    display: flex;
+    margin-bottom: 0.75rem;
+}
+
+.detail span:first-child {
+    width: 100px;
+    color: var(--text-light);
+}
+
+.loan-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Transaction Filters */
+.transaction-filters {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.filter-group label {
+    font-weight: 600;
+}
+
+/* Reports */
+.report-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.report-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.report-card {
+    background-color: var(--card-bg);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.report-card h4 {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.map-placeholder {
+    height: 300px;
+    background-color: var(--bg-color);
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Table Footer */
+.table-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.pagination span {
+    color: var(--text-light);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: var(--bg-color);
+    padding: 2rem;
+    border-radius: 0.5rem;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: var(--secondary-color);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.secondary-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.small-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+}
+
+.success-btn {
+    background-color: #D1FAE5;
+    color: #065F46;
+    border-color: #D1FAE5;
+}
+
+.success-btn:hover {
+    background-color: #065F46;
+    color: white;
+}
+
+.danger-btn {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+    border-color: #FEE2E2;
+}
+
+.danger-btn:hover {
+    background-color: #B91C1C;
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .charts-row,
+    .report-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .transaction-filters {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .loan-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .loan-amount {
+        text-align: left;
+    }
+    
+    .loan-actions {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 576px) {
+    .table-controls {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .search-box {
+        width: 100%;
+    }
+}
+  
+  </style>
+  
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="header admin-header">
+        <div class="container">
+            <div class="logo">
+                <h1><span class="accent">De-Kini</span>Market <span class="admin-badge">Admin</span></h1>
+            </div>
+            
+            <nav class="navbar">
+                <ul class="nav-links">
+                    <li><a href="#" class="active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="#" data-section="users"><i class="fas fa-users"></i> Users</a></li>
+                    <li><a href="#" data-section="loans"><i class="fas fa-hand-holding-usd"></i> Loans</a></li>
+                    <li><a href="#" data-section="transactions"><i class="fas fa-exchange-alt"></i> Transactions</a></li>
+                    <li><a href="#" data-section="reports"><i class="fas fa-chart-pie"></i> Reports</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="admin-balance">
+                    <span>Platform Balance:</span>
+                    <strong id="platformBalance">200,000,000 XAF</strong>
+                </div>
+                <button class="theme-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i>
+                    <span class="toggle-ball"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Dashboard -->
+    <main class="admin-dashboard">
+        <div class="container">
+            <!-- Dashboard Overview -->
+            <section id="dashboard" class="dashboard-section active-section">
+                <h2><i class="fas fa-tachometer-alt"></i> Dashboard Overview</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span>Total Users</span>
+                            <strong id="totalUsers">0</strong>
+                            <small id="userGrowth">+0 this week</small>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span>Active Loans</span>
+                            <strong id="activeLoans">0</strong>
+                            <small id="pendingLoans">0 pending approval</small>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span>Transactions</span>
+                            <strong id="totalTransactions">0</strong>
+                            <small id="todayTransactions">0 XAF today</small>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span>Total Savings</span>
+                            <strong id="totalSavings">0 XAF</strong>
+                            <small id="savingsUsers">From 0 users</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="charts-row">
+                    <div class="chart-container">
+                        <canvas id="transactionsChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="loansChart"></canvas>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- User Management -->
+            <section id="users" class="dashboard-section">
+                <h2><i class="fas fa-user-cog"></i> User Management</h2>
+                
+                <div class="table-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="userSearch" placeholder="Search users...">
+                    </div>
+                    <div class="filter-controls">
+                        <select id="userFilter">
+                            <option value="all">All Users</option>
+                            <option value="vendors">Vendors</option>
+                            <option value="with-loans">With Loans</option>
+                            <option value="active">Active</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Occupation</th>
+                                <th>Location</th>
+                                <th>Balance</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="table-footer">
+                    <div class="pagination">
+                        <button class="btn small-btn" id="prevPage"><i class="fas fa-chevron-left"></i></button>
+                        <span id="pageInfo">Page 1 of 1</span>
+                        <button class="btn small-btn" id="nextPage"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Loan Management -->
+            <section id="loans" class="dashboard-section">
+                <h2><i class="fas fa-hand-holding-usd"></i> Loan Management</h2>
+                
+                <div class="loan-tabs">
+                    <button class="loan-tab active" data-tab="pending">Pending Approval</button>
+                    <button class="loan-tab" data-tab="active">Active Loans</button>
+                    <button class="loan-tab" data-tab="completed">Completed Loans</button>
+                    <button class="loan-tab" data-tab="defaulted">Defaulted Loans</button>
+                </div>
+                
+                <div class="loan-content active" id="pending">
+                    <div class="loan-cards" id="pendingLoansContainer">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="loan-content" id="active">
+                    <div class="loan-cards" id="activeLoansContainer">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="loan-content" id="completed">
+                    <div class="loan-cards" id="completedLoansContainer">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="loan-content" id="defaulted">
+                    <div class="loan-cards" id="defaultedLoansContainer">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Transaction Monitoring -->
+            <section id="transactions" class="dashboard-section">
+                <h2><i class="fas fa-exchange-alt"></i> Transaction Monitoring</h2>
+                
+                <div class="transaction-filters">
+                    <div class="filter-group">
+                        <label>Date Range:</label>
+                        <input type="date" id="startDate">
+                        <span>to</span>
+                        <input type="date" id="endDate">
+                    </div>
+                    <div class="filter-group">
+                        <label>Type:</label>
+                        <select id="transactionType">
+                            <option value="all">All Transactions</option>
+                            <option value="purchase">Purchases</option>
+                            <option value="loan">Loan Disbursements</option>
+                            <option value="repayment">Loan Repayments</option>
+                        </select>
+                    </div>
+                    <button class="btn primary-btn" id="applyFilters">Apply Filters</button>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Date</th>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Amount</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTableBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Reports Section -->
+            <section id="reports" class="dashboard-section">
+                <h2><i class="fas fa-chart-pie"></i> Reports & Analytics</h2>
+                
+                <div class="report-actions">
+                    <button class="btn secondary-btn" id="exportUsers"><i class="fas fa-download"></i> Export Users</button>
+                    <button class="btn secondary-btn" id="exportLoans"><i class="fas fa-download"></i> Export Loans</button>
+                    <button class="btn secondary-btn" id="exportTransactions"><i class="fas fa-download"></i> Export Transactions</button>
+                </div>
+                
+                <div class="report-cards">
+                    <div class="report-card">
+                        <h4><i class="fas fa-map-marked-alt"></i> User Locations</h4>
+                        <div class="map-placeholder">
+                            <canvas id="locationsChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="report-card">
+                        <h4><i class="fas fa-tags"></i> Popular Services</h4>
+                        <canvas id="servicesChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Loan Approval Modal -->
+    <div class="modal" id="loanModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="loanModalTitle">Loan Details</h3>
+            <div class="loan-modal-body" id="loanModalBody">
+                <!-- Populated by JavaScript -->
+            </div>
+            <div class="modal-actions" id="loanModalActions">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+    <script>
+  
+  // Initialize App Data
+function initAppData() {
+    if (!localStorage.getItem('appData')) {
+        const mockUsers = [
+            {
+                id: 1,
+                firstName: "Jean",
+                lastName: "Mbarga",
+                email: "jean.mbarga@example.com",
+                phone1: "677889900",
+                region: "Littoral",
+                city: "Douala",
+                jobs: ["Plumber", "Electrician"],
+                balance: 75000,
+                loans: [
+                    { id: 101, amount: 50000, date: "2023-09-01", status: "active", dueDate: "2023-12-01" }
+                ],
+                posts: [
+                    { id: 201, title: "Professional Plumbing", price: 5000, views: 124 }
+                ],
+                status: "active"
+            },
+            // ... 4 more mock users
+        ];
+
+        const mockTransactions = [
+            { id: "TXN10045", date: "2023-09-10", from: "Client (MTN)", to: "Jean Mbarga", amount: 15000, type: "purchase", status: "completed" },
+            // ... 10 more mock transactions
+        ];
+
+        localStorage.setItem('appData', JSON.stringify({
+            users: mockUsers,
+            transactions: mockTransactions,
+            posts: [],
+            adminBalance: 200000000,
+            lastUpdated: new Date().toISOString()
+        }));
+    }
+}
+
+// DOM Elements
+const platformBalanceEl = document.getElementById('platformBalance');
+const usersTableBody = document.getElementById('usersTableBody');
+const pendingLoansContainer = document.getElementById('pendingLoansContainer');
+const activeLoansContainer = document.getElementById('activeLoansContainer');
+const transactionsTableBody = document.getElementById('transactionsTableBody');
+const userSearch = document.getElementById('userSearch');
+const loanModal = document.getElementById('loanModal');
+
+// Load Data
+function loadData() {
+    const appData = JSON.parse(localStorage.getItem('appData'));
+    
+    // Update Platform Balance
+    platformBalanceEl.textContent = appData.adminBalance.toLocaleString() + ' XAF';
+    
+    // Stats Overview
+    document.getElementById('totalUsers').textContent = appData.users.length;
+    document.getElementById('activeLoans').textContent = appData.users.reduce((acc, user) => 
+        acc + (user.loans?.filter(loan => loan.status === 'active').length || 0), 0);
+    
+    // Load Users Table
+    renderUsersTable(appData.users);
+    
+    // Load Loans
+    renderLoans(appData.users);
+    
+    // Load Transactions
+    renderTransactions(appData.transactions);
+    
+    // Initialize Charts
+    initCharts(appData);
+}
+
+// Render Users Table
+function renderUsersTable(users) {
+    usersTableBody.innerHTML = users.map(user => `
+        <tr>
+            <td>${user.id}</td>
+            <td>
+                <div class="user-cell">
+                    <img src="https://i.pravatar.cc/150?u=${user.email}" alt="${user.firstName}">
+                    <span>${user.firstName} ${user.lastName}</span>
+                </div>
+            </td>
+            <td>${user.jobs?.join(', ') || 'N/A'}</td>
+            <td>${user.city}, ${user.region}</td>
+            <td>${user.balance?.toLocaleString() || '0'} XAF</td>
+            <td><span class="status ${user.status || 'active'}">${user.status || 'active'}</span></td>
+            <td>
+                <button class="btn small-btn" data-action="view" data-user-id="${user.id}"><i class="fas fa-eye"></i></button>
+                <button class="btn small-btn" data-action="edit" data-user-id="${user.id}"><i class="fas fa-edit"></i></button>
+                <button class="btn small-btn danger" data-action="ban" data-user-id="${user.id}"><i class="fas fa-ban"></i></button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+// Render Loans
+function renderLoans(users) {
+    const pendingLoans = [];
+    const activeLoans = [];
+    const completedLoans = [];
+    const defaultedLoans = [];
+
+    users.forEach(user => {
+        user.loans?.forEach(loan => {
+            const loanWithUser = { ...loan, user };
+            switch(loan.status) {
+                case 'pending': pendingLoans.push(loanWithUser); break;
+                case 'active': activeLoans.push(loanWithUser); break;
+                case 'completed': completedLoans.push(loanWithUser); break;
+                case 'defaulted': defaultedLoans.push(loanWithUser); break;
+            }
+        });
+    });
+
+    renderLoanCards(pendingLoans, pendingLoansContainer, 'pending');
+    renderLoanCards(activeLoans, activeLoansContainer, 'active');
+    renderLoanCards(completedLoans, completedLoansContainer, 'completed');
+    renderLoanCards(defaultedLoans, defaultedLoansContainer, 'defaulted');
+}
+
+function renderLoanCards(loans, container, type) {
+    container.innerHTML = loans.map(loan => `
+        <div class="loan-card" data-loan-id="${loan.id}" data-user-id="${loan.user.id}">
+            <div class="loan-header">
+                <div class="user-info">
+                    <img src="https://i.pravatar.cc/150?u=${loan.user.email}" alt="${loan.user.firstName}">
+                    <div>
+                        <h4>${loan.user.firstName} ${loan.user.lastName}</h4>
+                        <p>${loan.user.jobs?.join(', ')} | ${loan.user.city}</p>
+                    </div>
+                </div>
+                <div class="loan-amount">
+                    <span>Loan Amount</span>
+                    <strong>${loan.amount.toLocaleString()} XAF</strong>
+                </div>
+            </div>
+            
+            <div class="loan-details">
+                <div class="detail">
+                    <span>Requested:</span>
+                    <span>${new Date(loan.date).toLocaleDateString()}</span>
+                </div>
+                <div class="detail">
+                    <span>Due Date:</span>
+                    <span>${loan.dueDate ? new Date(loan.dueDate).toLocaleDateString() : 'N/A'}</span>
+                </div>
+                <div class="detail">
+                    <span>Purpose:</span>
+                    <p>${loan.purpose || "Business expansion"}</p>
+                </div>
+            </div>
+            
+            <div class="loan-actions">
+                ${type === 'pending' ? `
+                    <button class="btn success-btn" data-action="approve"><i class="fas fa-check"></i> Approve</button>
+                    <button class="btn danger-btn" data-action="reject"><i class="fas fa-times"></i> Reject</button>
+                ` : ''}
+                ${type === 'active' ? `
+                    <button class="btn secondary-btn" data-action="view"><i class="fas fa-eye"></i> View</button>
+                ` : ''}
+                <button class="btn secondary-btn" data-action="message"><i class="fas fa-comment"></i> Message</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Render Transactions
+function renderTransactions(transactions) {
+    transactionsTableBody.innerHTML = transactions.map(txn => `
+        <tr>
+            <td>${txn.id}</td>
+            <td>${new Date(txn.date).toLocaleDateString()}</td>
+            <td>${txn.from}</td>
+            <td>${txn.to}</td>
+            <td>${txn.amount.toLocaleString()} XAF</td>
+            <td>${txn.type}</td>
+            <td><span class="status ${txn.status}">${txn.status}</span></td>
+        </tr>
+    `).join('');
+}
+
+// Initialize Charts
+function initCharts(appData) {
+    // Transactions Chart (Line)
+    new Chart(document.getElementById('transactionsChart'), {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+            datasets: [{
+                label: 'Transactions',
+                data: [120, 190, 170, 220, 300, 280, 350],
+                borderColor: '#3B82F6',
+                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                tension: 0.3,
+                fill: true
+            }]
+        }
+    });
+
+    // Loans Chart (Bar)
+    new Chart(document.getElementById('loansChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Pending', 'Active', 'Completed', 'Defaulted'],
+            datasets: [{
+                data: [
+                    appData.users.reduce((acc, user) => acc + (user.loans?.filter(l => l.status === 'pending').length || 0, 0),
+                    appData.users.reduce((acc, user) => acc + (user.loans?.filter(l => l.status === 'active').length || 0, 0),
+                    appData.users.reduce((acc, user) => acc + (user.loans?.filter(l => l.status === 'completed').length || 0, 0),
+                    appData.users.reduce((acc, user) => acc + (user.loans?.filter(l => l.status === 'defaulted').length || 0, 0)
+                ],
+                backgroundColor: [
+                    'rgba(245, 158, 11, 0.7)',
+                    'rgba(59, 130, 246, 0.7)',
+                    'rgba(16, 185, 129, 0.7)',
+                    'rgba(239, 68, 68, 0.7)'
+                ]
+            }]
+        }
+    });
+
+    // Services Chart (Doughnut)
+    const services = {};
+    appData.users.forEach(user => {
+        user.posts?.forEach(post => {
+            services[post.title] = (services[post.title] || 0) + post.views;
+        });
+    });
+    
+    new Chart(document.getElementById('servicesChart'), {
+        type: 'doughnut',
+        data: {
+            labels: Object.keys(services),
+            datasets: [{
+                data: Object.values(services),
+                backgroundColor: [
+                    '#3B82F6', '#10B981', '#F59E0B', '#6366F1', '#EC4899'
+                ]
+            }]
+        }
+    });
+}
+
+// Event Listeners
+document.addEventListener('DOMContentLoaded', () => {
+    initAppData();
+    loadData();
+    
+    // Tab Navigation
+    document.querySelectorAll('[data-section]').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.dashboard-section').forEach(section => {
+                section.classList.remove('active-section');
+            });
+            document.getElementById(tab.dataset.section).classList.add('active-section');
+            
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            tab.classList.add('active');
+        });
+    });
+    
+    // Loan Tab Navigation
+    document.querySelectorAll('.loan-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.loan-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tab.dataset.tab).classList.add('active');
+            
+            document.querySelectorAll('.loan-tab').forEach(t => {
+                t.classList.remove('active');
+            });
+            tab.classList.add('active');
+        });
+    });
+    
+    // Loan Actions
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-action="approve"]')) {
+            const loanCard = e.target.closest('.loan-card');
+            const loanId = loanCard.dataset.loanId;
+            const userId = loanCard.dataset.userId;
+            
+            approveLoan(userId, loanId);
+            loanCard.remove();
+        }
+        
+        if (e.target.closest('[data-action="reject"]')) {
+            const loanCard = e.target.closest('.loan-card');
+            loanCard.remove();
+        }
+    });
+    
+    // User Search
+    userSearch.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        const appData = JSON.parse(localStorage.getItem('appData'));
+        const filteredUsers = appData.users.filter(user => 
+            `${user.firstName} ${user.lastName}`.toLowerCase().includes(searchTerm) ||
+            user.jobs?.some(job => job.toLowerCase().includes(searchTerm))
+        );
+        renderUsersTable(filteredUsers);
+    });
+});
+
+// Approve Loan
+function approveLoan(userId, loanId) {
+    const appData = JSON.parse(localStorage.getItem('appData'));
+    const user = appData.users.find(u => u.id == userId);
+    const loan = user.loans.find(l => l.id == loanId);
+    
+    loan.status = 'active';
+    user.balance += loan.amount;
+    appData.adminBalance -= loan.amount;
+    
+    // Record transaction
+    appData.transactions.push({
+        id: `TXN${Date.now()}`,
+        date: new Date().toISOString(),
+        from: "De-Kini Market",
+        to: `${user.firstName} ${user.lastName}`,
+        amount: loan.amount,
+        type: "loan",
+        status: "completed"
+    });
+    
+    localStorage.setItem('appData', JSON.stringify(appData));
+    loadData();
+}
+  </script>
+</body>
+</html>

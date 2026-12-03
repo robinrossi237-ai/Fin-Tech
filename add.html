@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolFi | Admin Dashboard</title>
+    <link rel="stylesheet" href="fontawesome-free-7.0.0-web/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+  
+  <style>
+  /* Base Styles & Variables */
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1e40af;
+    --accent-color: #3b82f6;
+    --text-color: #1f2937;
+    --text-light: #6b7280;
+    --bg-color: #ffffff;
+    --card-bg: #f9fafb;
+    --border-color: #e5e7eb;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+    --primary-color: #60a5fa;
+    --secondary-color: #2563eb;
+    --accent-color: #3b82f6;
+    --text-color: #eaf1ff;
+    --text-light: #bfc7d1;
+    --bg-color: #10182a;
+    --card-bg: #18223a;
+    --border-color: #25304a;
+    --shadow: 0 4px 24px rgba(0,0,0,0.55);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* Header Styles */
+.admin-header {
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.admin-balance {
+    background-color: rgba(37, 99, 235, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.admin-balance span {
+    font-size: 0.9rem;
+}
+
+.admin-balance strong {
+    color: var(--primary-color);
+}
+
+.theme-toggle {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-left: 1rem;
+}
+
+/* Main Content */
+.admin-main {
+    padding: 2rem 0;
+}
+
+/* Tab Navigation */
+.admin-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.tab-btn {
+    padding: 0.75rem 1.5rem;
+    background-color: transparent;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-light);
+    white-space: nowrap;
+}
+
+.tab-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Table Styles */
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.search-box {
+    position: relative;
+    flex: 1;
+    min-width: 250px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+}
+
+.search-box input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--card-bg);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.data-table th, .data-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-table th {
+    background-color: var(--card-bg);
+    font-weight: 600;
+    color: var(--primary-color);
+    position: sticky;
+    top: 0;
+}
+
+.data-table tr:hover {
+    background-color: rgba(37, 99, 235, 0.05);
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-active {
+    background-color: #D1FAE5;
+    color: #065F46;
+}
+
+.status-inactive {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+.status-pending {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+/* Loan Cards */
+.loan-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.loan-tab-btn {
+    padding: 0.75rem 1.5rem;
+    background-color: transparent;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+}
+
+.loan-tab-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.loan-content {
+    display: none;
+}
+
+.loan-content.active {
+    display: block;
+}
+
+.loan-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.loan-card {
+    background-color: var(--card-bg);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.loan-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.loan-id {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.loan-status {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+}
+
+.loan-progress {
+    height: 8px;
+    background-color: rgba(37, 99, 235, 0.1);
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.loan-progress-bar {
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 4px;
+}
+
+.loan-details div {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Filter Panel */
+.filter-panel {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.filter-group select,
+.filter-group input {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    border-radius: 0.5rem;
+    padding: 2rem;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: var(--shadow);
+}
+
+.close-modal {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-light);
+}
+
+.export-progress {
+    margin: 1.5rem 0;
+}
+
+.progress-bar {
+    height: 8px;
+    background-color: rgba(37, 99, 235, 0.1);
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 4px;
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.export-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .header-flex {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+    
+    .admin-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .filter-panel {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .loan-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .data-table th, .data-table td {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .tab-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+  
+  </style>
+</head>
+<body>
+    <header class="admin-header">
+        <div class="container">
+            <div class="header-flex">
+                <div class="logo">
+                    <h1><i class="fas fa-crown"></i> SolFi Admin</h1>
+                </div>
+                <div class="header-actions">
+                    <div class="admin-balance">
+                        <span>Platform Balance:</span>
+                        <strong>2,450,000 XAF</strong>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <div class="container">
+            <!-- Tab Navigation -->
+            <nav class="admin-tabs" id="adminTabs">
+                <button class="tab-btn active" data-tab="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</button>
+                <button class="tab-btn" data-tab="vendors"><i class="fas fa-store"></i> Vendors</button>
+                <button class="tab-btn" data-tab="buyers"><i class="fas fa-users"></i> Buyers</button>
+                <button class="tab-btn" data-tab="loans"><i class="fas fa-hand-holding-usd"></i> Loans</button>
+                <button class="tab-btn" data-tab="transactions"><i class="fas fa-exchange-alt"></i> Transactions</button>
+                <button class="tab-btn" data-tab="reports"><i class="fas fa-chart-pie"></i> Reports</button>
+            </nav>
+
+            <!-- Tab Contents -->
+            <div class="tab-content active" id="dashboardSection">
+                <!-- Dashboard content will be loaded here -->
+            </div>
+
+            <div class="tab-content" id="vendorsSection">
+                <div class="table-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search vendors..." id="vendorSearch">
+                    </div>
+                    <button class="btn primary-btn" id="exportVendors">
+                        <i class="fas fa-file-export"></i> Export
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table" id="vendorsTable">
+                        <thead>
+                            <tr>
+                                <th>Vendor ID</th>
+                                <th>Name</th>
+                                <th>Services</th>
+                                <th>Location</th>
+                                <th>Rating</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vendorsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Similar structure for other tabs (buyers, loans, etc.) -->
+
+            <!-- Loans Management Section -->
+            <div class="tab-content" id="loansSection">
+                <div class="loan-tabs">
+                    <button class="loan-tab-btn active" data-loan-tab="active">Active Loans</button>
+                    <button class="loan-tab-btn" data-loan-tab="completed">Completed Loans</button>
+                    <button class="loan-tab-btn" data-loan-tab="defaulted">Defaulted Loans</button>
+                </div>
+
+                <div class="loan-content active" id="activeLoans">
+                    <div class="loan-cards" id="activeLoansContainer"></div>
+                </div>
+
+                <div class="loan-content" id="completedLoans">
+                    <div class="loan-cards" id="completedLoansContainer"></div>
+                </div>
+
+                <div class="loan-content" id="defaultedLoans">
+                    <div class="loan-cards" id="defaultedLoansContainer"></div>
+                </div>
+            </div>
+
+            <!-- Transactions Section -->
+            <div class="tab-content" id="transactionsSection">
+                <div class="filter-panel">
+                    <div class="filter-group">
+                        <label>Transaction Type</label>
+                        <select id="transactionType">
+                            <option value="all">All Transactions</option>
+                            <option value="payment">Payments</option>
+                            <option value="deposit">Deposits</option>
+                            <option value="withdrawal">Withdrawals</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>From Date</label>
+                        <input type="date" id="fromDate">
+                    </div>
+                    <div class="filter-group">
+                        <label>To Date</label>
+                        <input type="date" id="toDate">
+                    </div>
+                    <button class="btn primary-btn" id="applyFilters">
+                        <i class="fas fa-filter"></i> Apply
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table" id="transactionsTable">
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Date</th>
+                                <th>User</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Export Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3><i class="fas fa-file-export"></i> Export Data</h3>
+            <div class="export-progress">
+                <div class="progress-bar">
+                    <div class="progress" id="exportProgress"></div>
+                </div>
+                <span id="progressText">Preparing export...</span>
+            </div>
+            <div class="export-actions" id="exportActions" style="display:none;">
+                <button class="btn primary-btn" id="downloadExport">
+                    <i class="fas fa-download"></i> Download
+                </button>
+                <button class="btn secondary-btn" id="shareExport">
+                    <i class="fas fa-share-alt"></i> Share
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+  // Theme Toggle Functionality
+const themeToggle = document.getElementById('themeToggle');
+const body = document.body;
+
+// Check for saved theme preference or use system preference
+const savedTheme = localStorage.getItem('theme') || 
+                  (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+body.setAttribute('data-theme', savedTheme);
+themeToggle.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+
+themeToggle.addEventListener('click', () => {
+    const currentTheme = body.getAttribute('data-theme');
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    body.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    themeToggle.innerHTML = newTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+});
+
+// Tab System
+const adminTabs = document.getElementById('adminTabs');
+const tabButtons = adminTabs.querySelectorAll('.tab-btn');
+
+tabButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        // Remove active class from all buttons and contents
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => {
+            content.classList.remove('active');
+        });
+        
+        // Add active class to clicked button and corresponding content
+        button.classList.add('active');
+        const tabId = button.getAttribute('data-tab');
+        document.getElementById(`${tabId}Section`).classList.add('active');
+    });
+});
+
+// Initialize DataTables
+document.addEventListener('DOMContentLoaded', () => {
+    // Load vendors data
+    fetch('assets/vendors.json')
+        .then(response => response.json())
+        .then(data => renderVendorsTable(data));
+    
+    // Load buyers data
+    fetch('assets/buyers.json')
+        .then(response => response.json())
+        .then(data => renderBuyersTable(data));
+});
+
+function renderVendorsTable(vendors) {
+    const tableBody = document.getElementById('vendorsTableBody');
+    tableBody.innerHTML = '';
+    
+    vendors.forEach(vendor => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${vendor.id}</td>
+            <td>
+                <div class="user-cell">
+                    <img src="${vendor.avatar || 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png'}" alt="${vendor.name}" width="36" height="36">
+                    <span>${vendor.name}</span>
+                </div>
+            </td>
+            <td>${vendor.services.join(', ')}</td>
+            <td>${vendor.location}</td>
+            <td>
+                <div class="rating">
+                    ${'★'.repeat(Math.floor(vendor.rating))}${'☆'.repeat(5 - Math.floor(vendor.rating))}
+                    <span>(${vendor.rating.toFixed(1)})</span>
+                </div>
+            </td>
+            <td><span class="status-badge status-${vendor.status}">${vendor.status.charAt(0).toUpperCase() + vendor.status.slice(1)}</span></td>
+            <td>
+                <button class="btn small-btn" onclick="viewVendor('${vendor.id}')"><i class="fas fa-eye"></i></button>
+                <button class="btn small-btn" onclick="editVendor('${vendor.id}')"><i class="fas fa-edit"></i></button>
+            </td>
+        `;
+        tableBody.appendChild(row);
+    });
+}
+
+function viewVendor(vendorId) {
+    alert(`Viewing vendor ${vendorId}`);
+}
+
+function editVendor(vendorId) {
+    alert(`Editing vendor ${vendorId}`);
+}
+
+// Search functionality
+document.getElementById('vendorSearch').addEventListener('input', (e) => {
+    const searchTerm = e.target.value.toLowerCase();
+    const rows = document.querySelectorAll('#vendorsTableBody tr');
+    
+    rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchTerm) ? '' : 'none';
+    });
+});
+
+// Similar functions for buyers and other tables...
+  </script>
+    <script>
+  // Loan Management System
+document.addEventListener('DOMContentLoaded', () => {
+    fetch('assets/loans.json')
+        .then(response => response.json())
+        .then(data => {
+            renderLoanCards(data.active, 'activeLoansContainer');
+            renderLoanCards(data.completed, 'completedLoansContainer');
+            renderLoanCards(data.defaulted, 'defaultedLoansContainer');
+        });
+});
+
+function renderLoanCards(loans, containerId) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+    
+    loans.forEach(loan => {
+        const progress = calculateLoanProgress(loan);
+        const card = document.createElement('div');
+        card.className = 'loan-card';
+        card.innerHTML = `
+            <div class="loan-header">
+                <span class="loan-id">${loan.id}</span>
+                <span class="loan-status status-${loan.status}">${loan.status.toUpperCase()}</span>
+            </div>
+            <div class="loan-progress">
+                <div class="loan-progress-bar" style="width: ${progress}%"></div>
+            </div>
+            <div class="loan-details">
+                <div><i class="fas fa-user"></i> ${loan.borrower}</div>
+                <div><i class="fas fa-money-bill-wave"></i> ${loan.amount}</div>
+                <div><i class="fas fa-calendar-alt"></i> Issued: ${loan.issued}</div>
+                ${loan.due ? `<div><i class="fas fa-clock"></i> Due: ${loan.due}</div>` : ''}
+                ${loan.completed ? `<div><i class="fas fa-check-circle"></i> Completed: ${loan.completed}</div>` : ''}
+                ${loan.overdue ? `<div><i class="fas fa-exclamation-triangle"></i> Overdue: ${loan.overdue} days</div>` : ''}
+            </div>
+            <div class="loan-actions">
+                <button class="btn small-btn" onclick="viewLoanDetails('${loan.id}')">Details</button>
+                ${loan.status === 'active' ? `<button class="btn small-btn primary-btn" onclick="recordPayment('${loan.id}')">Record Payment</button>` : ''}
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function calculateLoanProgress(loan) {
+    if (loan.status === 'completed') return 100;
+    if (loan.status === 'defaulted') return Math.min(100, Math.floor(Math.random() * 80));
+    
+    // For active loans, calculate based on payments
+    const total = parseFloat(loan.amount.replace(/[^0-9.]/g, ''));
+    const paid = loan.payments ? loan.payments.reduce((sum, payment) => sum + parseFloat(payment.amount.replace(/[^0-9.]/g, '')), 0) : 0;
+    return Math.min(100, Math.round((paid / total) * 100));
+}
+
+function viewLoanDetails(loanId) {
+    alert(`Viewing details for loan ${loanId}`);
+}
+
+function recordPayment(loanId) {
+    const amount = prompt(`Enter payment amount for loan ${loanId}:`);
+    if (amount) {
+        alert(`Recorded payment of ${amount} for loan ${loanId}`);
+        // In a real app, you would update the loan data here
+    }
+}
+
+// Loan tab switching
+const loanTabButtons = document.querySelectorAll('.loan-tab-btn');
+loanTabButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        loanTabButtons.forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.loan-content').forEach(content => {
+            content.classList.remove('active');
+        });
+        
+        button.classList.add('active');
+        const tabId = button.getAttribute('data-loan-tab');
+        document.getElementById(`${tabId}Loans`).classList.add('active');
+    });
+});
+  </script>
+    <script>
+  // Export System
+document.getElementById('exportVendors').addEventListener('click', () => {
+    showExportModal('vendors');
+});
+
+function showExportModal(type) {
+    const modal = document.getElementById('exportModal');
+    const progressBar = document.getElementById('exportProgress');
+    const progressText = document.getElementById('progressText');
+    const exportActions = document.getElementById('exportActions');
+    
+    modal.style.display = 'flex';
+    exportActions.style.display = 'none';
+    progressBar.style.width = '0%';
+    progressText.textContent = 'Preparing export...';
+    
+    // Simulate export progress
+    let progress = 0;
+    const interval = setInterval(() => {
+        progress += Math.random() * 10;
+        progressBar.style.width = `${Math.min(progress, 100)}%`;
+        
+        if (progress >= 100) {
+            clearInterval(interval);
+            progressText.textContent = 'Export complete!';
+            exportActions.style.display = 'flex';
+            
+            // Set up download button
+            document.getElementById('downloadExport').onclick = () => {
+                downloadExportFile(type);
+                modal.style.display = 'none';
+            };
+        }
+    }, 200);
+}
+
+function downloadExportFile(type) {
+    // In a real app, this would generate an actual file
+    // For demo, we'll just show an alert
+    alert(`Downloading ${type} data as CSV`);
+    
+    // Example of how this might work:
+    // const data = type === 'vendors' ? vendorsData : loansData;
+    // const csv = convertToCSV(data);
+    // const blob = new Blob([csv], { type: 'text/csv' });
+    // const url = URL.createObjectURL(blob);
+    // const a = document.createElement('a');
+    // a.href = url;
+    // a.download = `${type}_export_${new Date().toISOString().slice(0,10)}.csv`;
+    // a.click();
+}
+
+// Close modal when clicking X
+document.querySelector('.close-modal').addEventListener('click', () => {
+    document.getElementById('exportModal').style.display = 'none';
+});
+
+// Close modal when clicking outside
+window.addEventListener('click', (e) => {
+    if (e.target === document.getElementById('exportModal')) {
+        document.getElementById('exportModal').style.display = 'none';
+    }
+});
+  </script>
+</body>
+</html>

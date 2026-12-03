@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolFi | Admin Dashboard</title>
+     <link rel="stylesheet" href="fontawesome-free-7.0.0-web/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.css">
+    <link rel="stylesheet" href="Admin Dashboard/CSS/SolFi -- Admin Dashboard Root Colours.css">
+    <link rel="stylesheet" href="Admin Dashboard/CSS/SolFi -- Admin Dashboard Global Styles.css">
+    <link rel="stylesheet" href="Admin Dashboard/CSS/SolFi -- Admin Dashboard Authentificatiton Styles.css">
+<style>
+    * Base Styles & Variables */
+
+  
+</style>
+  
+</head>
+<body>
+
+    <!-- Authentication Overlay -->
+    <div class="auth-overlay">
+
+        <div class="auth-container">
+           
+
+            <form class="auth-form" id="authForm">
+                <div class="auth-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="auth-header">
+                    <h2>Admin Authentication</h2>
+                    <p>Enter your credentials to access the dashboard</p>
+                </div>
+                <div class="input-group">
+                    <label for="adminName">Name</label>
+                    <input type="text" id="adminName" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="adminAge">Age</label>
+                    <input type="number" id="adminAge" min="18" max="100" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="adminPassword">Secret Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="adminPassword" required>
+                        <button type="button" class="toggle-password">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-btn" id="confirmBtn">Confirm Identity</button>
+            </form>
+
+            <!-- Loading State -->
+            <div class="state-container" id="loadingState">
+                <div class="state-icon">
+                    <i class="fas fa-circle-notch"></i>
+                </div>
+                <div class="state-message">Verifying credentials</div>
+            </div>
+
+            <!-- Error State -->
+            <div class="state-container" id="errorState">
+                <div class="state-icon">
+                    <i class="fas fa-times"></i>
+                </div>
+                <div class="state-message">Invalid credentials</div>
+                <div class="state-details">Please check your information and try again</div>
+                <button class="auth-btn" id="tryAgainBtn">Try Again</button>
+            </div>
+
+            <!-- Success State -->
+            <div class="state-container" id="successState">
+                <div class="state-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <div class="state-message">Access Granted</div>
+                <div class="state-details" id="welcomeMessage"></div>
+                <button class="auth-btn" id="enterDashboardBtn">
+                    <i class="fas fa-arrow-right"></i> Enter Dashboard
+                </button>
+            </div>
+
+            <!-- Blocked State -->
+            <div class="state-container" id="blockedState">
+                <div class="state-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="state-message">Account Locked</div>
+                <div class="state-details">Too many failed attempts</div>
+                <div class="state-details">Please refresh the page to try again</div>
+            </div>
+
+            <!-- Attempts Counter -->
+            <div class="attempts-counter" id="attemptsCounter">
+                <i class="fas fa-exclamation-circle"></i> Attempts left: <span id="attemptsLeft">3</span>
+            </div>
+        </div>
+    </div>
+
+      
+
+      
+    <header class="admin-header">
+        <div class="container">
+            <div class="header-flex">
+                <div class="logo">
+                    <h1><i class="fas fa-crown"></i> SolFi Admin</h1>
+                </div>
+                <div class="header-actions" style="display: flex; justify-content:center; align-items:center;">
+                    <div class="admin-balance">
+                        <span>Platform Balance:</span>
+                        <strong id="platformBalance">Loading...</strong>
+                    </div>
+                    <button class="theme-toggle" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun"></i>
+                        <span class="toggle-ball"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <div class="container">
+            <nav class="admin-tabs" id="adminTabs">
+                <button class="tab-btn active" data-tab="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</button>
+                <button class="tab-btn" data-tab="users"><i class="fas fa-users-cog"></i> Users</button>
+                <button class="tab-btn" data-tab="vendors"><i class="fas fa-store"></i> Vendors</button>
+                <button class="tab-btn" data-tab="buyers"><i class="fas fa-users"></i> Buyers</button>
+                <button class="tab-btn" data-tab="loans"><i class="fas fa-hand-holding-usd"></i> Loans</button>
+                <button class="tab-btn" data-tab="transactions"><i class="fas fa-exchange-alt"></i> Transactions</button>
+                <button class="tab-btn" data-tab="support"><i class="fas fa-headset"></i> Support</button>
+                <button class="tab-btn" data-tab="analytics"><i class="fas fa-chart-pie"></i> Analytics</button>
+                <button class="tab-btn" data-tab="settings"><i class="fas fa-cog"></i> Settings</button>
+            </nav>
+
+            <!-- Tab Contents -->
+            <div class="tab-content active" id="dashboardSection">
+                <div class="dashboard-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon bg-primary">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3>Total Vendors</h3>
+                            <span id="totalVendors">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon bg-success">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3>Total Buyers</h3>
+                            <span id="totalBuyers">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon bg-warning">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3>Active Loans</h3>
+                            <span id="activeLoansCount">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon bg-danger">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3>Defaulted Loans</h3>
+                            <span id="defaultedLoansCount">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="monthlyTransactionsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Users Management Section -->
+            <div class="tab-content" id="usersSection">
+                <div class="table-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search users..." id="userSearch">
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn primary-btn" id="addUserBtn">
+                            <i class="fas fa-plus"></i> Add User
+                        </button>
+                        <button class="btn secondary-btn" id="exportUsers">
+                            <i class="fas fa-file-export"></i> Export
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table" id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Last Active</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Vendors Section -->
+            <div class="tab-content" id="vendorsSection">
+                <div class="table-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search vendors..." id="vendorSearch">
+                    </div>
+                    <button class="btn primary-btn" id="exportVendors">
+                        <i class="fas fa-file-export"></i> Export
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table" id="vendorsTable">
+                        <thead>
+                            <tr>
+                                <th>Vendor ID</th>
+                                <th>Name</th>
+                                <th>Services</th>
+                                <th>Location</th>
+                                <th>Rating</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vendorsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Buyers Section -->
+            <div class="tab-content" id="buyersSection">
+                <div class="table-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search buyers..." id="buyerSearch">
+                    </div>
+                    <button class="btn primary-btn" id="exportBuyers">
+                        <i class="fas fa-file-export"></i> Export
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table" id="buyersTable">
+                        <thead>
+                            <tr>
+                                <th>Buyer ID</th>
+                                <th>Name</th>
+                                <th>Purchases</th>
+                                <th>Location</th>
+                                <th>Trust Score</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="buyersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Loans Section -->
+            <div class="tab-content" id="loansSection">
+                <div class="loan-tabs">
+                    <button class="loan-tab-btn active" data-loan-tab="active">Active Loans</button>
+                    <button class="loan-tab-btn" data-loan-tab="completed">Completed Loans</button>
+                    <button class="loan-tab-btn" data-loan-tab="defaulted">Defaulted Loans</button>
+                </div>
+
+                <div class="loan-content active" id="activeLoans">
+                    <div class="loan-cards" id="activeLoansContainer"></div>
+                </div>
+
+                <div class="loan-content" id="completedLoans">
+                    <div class="loan-cards" id="completedLoansContainer"></div>
+                </div>
+
+                <div class="loan-content" id="defaultedLoans">
+                    <div class="loan-cards" id="defaultedLoansContainer"></div>
+                </div>
+            </div>
+
+            <!-- Transactions Section -->
+            <div class="tab-content" id="transactionsSection">
+                <div class="filter-panel">
+                    <div class="filter-group">
+                        <label>Transaction Type</label>
+                        <select id="transactionType">
+                            <option value="all">All Transactions</option>
+                            <option value="payment">Payments</option>
+                            <option value="deposit">Deposits</option>
+                            <option value="withdrawal">Withdrawals</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>From Date</label>
+                        <input type="date" id="fromDate">
+                    </div>
+                    <div class="filter-group">
+                        <label>To Date</label>
+                        <input type="date" id="toDate">
+                    </div>
+                    <button class="btn primary-btn" id="applyFilters">
+                        <i class="fas fa-filter"></i> Apply
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table" id="transactionsTable">
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Date</th>
+                                <th>User</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Support Section -->
+            <div class="tab-content" id="supportSection">
+                <div class="filter-panel">
+                    <div class="filter-group">
+                        <label>Ticket Status</label>
+                        <select id="ticketStatus">
+                            <option value="all">All Tickets</option>
+                            <option value="open">Open</option>
+                            <option value="pending">Pending</option>
+                            <option value="resolved">Resolved</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Priority</label>
+                        <select id="ticketPriority">
+                            <option value="all">All Priorities</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <button class="btn primary-btn" id="filterTickets">
+                        <i class="fas fa-filter"></i> Filter
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table" id="ticketsTable">
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Subject</th>
+                                <th>User</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ticketsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div class="tab-content" id="analyticsSection">
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Monthly Transactions</h3>
+                        <canvas id="monthlyAnalyticsChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>User Growth</h3>
+                        <canvas id="userGrowthChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Loan Status</h3>
+                        <canvas id="loanStatusChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Top Services</h3>
+                        <canvas id="topServicesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div class="tab-content" id="settingsSection">
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3><i class="fas fa-cog"></i> General Settings</h3>
+                        <form id="generalSettingsForm">
+                            <div class="form-group">
+                                <label>Platform Name</label>
+                                <input type="text" id="platformName" value="SolFi">
+                            </div>
+                            <div class="form-group">
+                                <label>Default Currency</label>
+                                <select id="defaultCurrency">
+                                    <option value="XAF">Central African CFA Franc (XAF)</option>
+                                    <option value="USD">US Dollar (USD)</option>
+                                    <option value="EUR">Euro (EUR)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Interest Rate (%)</label>
+                                <input type="number" id="interestRate" value="5.0" step="0.1">
+                            </div>
+                            <button type="submit" class="btn primary-btn">Save Settings</button>
+                        </form>
+                    </div>
+                    <div class="settings-card">
+                        <h3><i class="fas fa-shield-alt"></i> Security Settings</h3>
+                        <form id="securitySettingsForm">
+                            <div class="form-group">
+                                <label>Password Requirements</label>
+                                <select id="passwordStrength">
+                                    <option value="low">Low (6+ characters)</option>
+                                    <option value="medium" selected>Medium (8+ characters with mix)</option>
+                                    <option value="high">High (12+ characters with special chars)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Two-Factor Authentication</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="enable2FA" checked>
+                                    <label for="enable2FA"></label>
+                                    <span>Enable for all admin accounts</span>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn primary-btn">Save Security Settings</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Export Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3><i class="fas fa-file-export"></i> Export Data</h3>
+            <div class="export-progress">
+                <div class="progress-bar">
+                    <div class="progress" id="exportProgress"></div>
+                </div>
+                <span id="progressText">Preparing export...</span>
+            </div>
+            <div class="export-actions" id="exportActions" style="display:none;">
+                <button class="btn primary-btn" id="downloadExport">
+                    <i class="fas fa-download"></i> Download
+                </button>
+                <button class="btn secondary-btn" id="shareExport">
+                    <i class="fas fa-share-alt"></i> Share
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal" id="addUserModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3><i class="fas fa-user-plus"></i> Add New User</h3>
+            <form id="addUserForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="userFullName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="userEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="userRole" required>
+                        <option value="admin">Admin</option>
+                        <option value="vendor">Vendor</option>
+                        <option value="buyer">Buyer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="userPassword" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn primary-btn">Create User</button>
+                    <button type="button" class="btn secondary-btn" id="cancelAddUser">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+    <script src="Admin Dashboard/JS/SolFi -- Admin Dashboard Authentification Module.js"></script>
+    <script src="Admin Dashboard/JS/SolFi -- Admin Dashboard Theme Toggle Module.js"></script>
+    <script src="Admin Dashboard/JS/SolFi -- Admin Dashboard User Data Module.js"></script>
+    <script src="Admin Dashboard/JS/SolFi -- Admin Dashboard Main Moduless.js"></script>
+
+</body>
+</html>

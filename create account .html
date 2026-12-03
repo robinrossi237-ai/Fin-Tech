@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | De-Kini Market</title>
+    <link rel="stylesheet" href="fontawesome-free-7.0.0-web/css/all.min.css">
+    <link rel="stylesheet" href="De-kini market Global Styles.css">
+  <style>
+  /* Account Creation Styles */
+.account-creation {
+    padding: 6rem 0;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(59, 130, 246, 0.02) 100%);
+}
+
+.account-creation .container {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    
+}
+
+.form-container {
+    flex: 1;
+    max-width: 700px;
+}
+
+.form-container h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.form-container p {
+    font-size: 1.125rem;
+    margin-bottom: 2rem;
+    color: var(--text-light);
+}
+
+.signup-form {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: var(--shadow);
+    
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: inherit;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--text-light);
+    font-size: 0.8rem;
+}
+
+.phone-input {
+    display: flex;
+    align-items: center;
+}
+
+.phone-input .prefix {
+    padding: 0.75rem;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-right: none;
+    border-radius: 0.5rem 0 0 0.5rem;
+}
+
+.phone-input input {
+    border-radius: 0 0.5rem 0.5rem 0 !important;
+}
+
+.form-footer {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.form-footer p {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+/* Job Carousel */
+.job-carousel-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.job-carousel {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+    padding: 1rem 0;
+    flex: 1;
+}
+
+.job-carousel::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+.job-card {
+    min-width: 120px;
+    text-align: center;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.job-card.selected {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.job-card img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 0.5rem;
+}
+
+.job-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.carousel-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(37, 99, 235, 0.1);
+}
+
+.carousel-btn:hover {
+    background-color: rgba(37, 99, 235, 0.2);
+}
+
+/* Illustration */
+.illustration {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.illustration img {
+    max-width: 100%;
+    border-radius: 1rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: var(--bg-color);
+    padding: 2rem;
+    border-radius: 0.5rem;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.user-summary {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background-color: var(--card-bg);
+    border-radius: 0.5rem;
+}
+
+.user-summary p {
+    margin-bottom: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.user-summary p span:first-child {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .account-creation .container {
+        flex-direction: column;
+    }
+    
+    .form-container,
+    .illustration {
+        width: 100%;
+    }
+    
+    .illustration {
+        margin-top: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+    }
+    
+    .modal-actions .btn {
+        width: 100%;
+    }
+}
+  
+  
+
+/* Selected Jobs Display */
+.selected-jobs {
+    min-height: 50px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.selected-job-tag {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.3rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.selected-job-tag .remove-job {
+    cursor: pointer;
+    font-size: 0.7rem;
+}
+
+.job-card.selected {
+    position: relative;
+}
+
+.job-card.selected::after {
+    content: attr(data-selected-index);
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 20px;
+    height: 20px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+  
+  
+  
+  </style>
+  
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><span class="accent">SOL</span><span class="white">FI</span></h1>
+            </div>
+            
+            <nav class="navbar">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#solutions">How It Works</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i>
+                    <span class="toggle-ball"></span>
+                </button>
+                <button class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Account Creation Section -->
+    <section class="account-creation">
+        <div class="container">
+            <div class="form-container">
+                <h2>Create Your Account</h2>
+                <p>Join Cameroon's premier platform for the informal sector</p>
+                
+                <form id="signupForm" class="signup-form">
+                    <div class="form-grid">
+                        <!-- Personal Information -->
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" minlength="8" required>
+                            <small>At least 8 characters</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword" required>
+                        </div>
+                        
+                        <!-- Contact Information -->
+                        <div class="form-group">
+                            <label for="phone1">Primary Phone (MTN)</label>
+                            <div class="phone-input">
+                                <span class="prefix">+237</span>
+                                <input type="tel" id="phone1" pattern="[0-9]{9}" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone2">Secondary Phone (Orange)</label>
+                            <div class="phone-input">
+                                <span class="prefix">+237</span>
+                                <input type="tel" id="phone2" pattern="[0-9]{9}">
+                            </div>
+                        </div>
+                        
+                        <!-- Location -->
+                        <div class="form-group">
+                            <label for="region">Region</label>
+                            <select id="region" required>
+                                <option value="">Select Region</option>
+                                <option value="adamawa">Adamawa</option>
+                                <option value="centre">Centre</option>
+                                <option value="east">East</option>
+                                <option value="far-north">Far North</option>
+                                <option value="littoral">Littoral</option>
+                                <option value="north">North</option>
+                                <option value="northwest">Northwest</option>
+                                <option value="south">South</option>
+                                <option value="southwest">Southwest</option>
+                                <option value="west">West</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="city">City/Town</label>
+                            <input type="text" id="city" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Selection -->
+                    <div class="form-group">
+                        <label>Select Your Occupation (Choose up to 3)</label>
+                        <div class="search-jobs">
+                            <input type="text" id="jobSearch" placeholder="Search jobs...">
+                        </div>
+                        <div class="selected-jobs" id="selectedJobsDisplay">
+                            <p>No jobs selected</p>
+                        </div>
+                        <div class="job-carousel-container">
+                            <button type="button" class="carousel-btn prev" aria-label="Previous">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <div class="job-carousel" id="jobCarousel"></div>
+                            <button type="button" class="carousel-btn next" aria-label="Next">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <input type="hidden" id="selectedJobs" name="selectedJobs">
+                    </div>
+                    
+                    <div class="form-footer">
+                        <button type="submit" class="btn primary-btn">Create Account</button>
+                        <p>Already have an account? <a href="login.html">Log in</a></p>
+                    </div>
+                </form>
+            </div>
+            
+           
+        </div>
+    </section>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Confirm Your Information</h3>
+            <div class="user-summary" id="userSummary">
+                <!-- Filled by JavaScript -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn secondary-btn" id="editInfo">Edit Information</button>
+                <button class="btn primary-btn" id="confirmSubmit">Confirm & Create Account</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+          // Theme Toggle Functionality
+    const themeToggle = document.querySelector('.theme-toggle');
+    const body = document.body;
+    
+    // Check for saved theme preference or use system preference
+    const savedTheme = localStorage.getItem('theme') || 
+                      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    body.setAttribute('data-theme', savedTheme);
+    
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        
+        body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+    });
+  // Job Data with Images
+const jobs = [
+    { name: "Farmer", image: "Images/Farming.jpg" },
+    { name: "Tailor", image: "Images/Tailoring.jpg" },
+    { name: "Plumber", image: "Images/Plumbering.jpg" },
+    { name: "Electrician", image: "Images/Electrician.jpg" },
+    { name: "Mason", image: "Images/Menuserie.jpg" },
+    { name: "Hairdresser", image: "Images/Hairdressing.jpg" },
+    { name: "Motorcycle Taxi", image: "Images/MotoTaxi.jpg" },
+    { name: "Food Vendor", image: "Images/Products.jpg" },
+    { name: "Carpenter", image: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" },
+    { name: "Mechanic", image: "Images/Mechanics.jpg" },
+    { name: "Shoemaker", image: "https://images.unsplash.com/photo-1600267165477-6d4cc741b379?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" },
+    { name: "Laundry Service", image: "Images/Laundry Srevices.jpg" },
+    { name: "Phone Repairer", image: "Images/Phone Repair.jpg" },
+    { name: "Fisherman", image: "Images/Fishermen.jpg" },
+    { name: "Teacher", image: "Images/Home Teacher.jpg" },
+    { name: "Driver", image: "Images/Driver.jpg" },
+    { name: "HandWork", image: "Images/Power.jpg" },
+    { name: "Cattle-Rearing", image: "Images/Cattle Rearing.jpg" },
+    { name: "Painter", image: "https://images.unsplash.com/photo-1575425186775-b8de9a427e67?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" },
+    { name: "Event Decorator", image: "Images/Event Decorator.jpg" },
+    { name: "Mobile Money Agent", image: "MTN.png" }
+];
+
+// DOM Elements
+const jobCarousel = document.getElementById('jobCarousel');
+const selectedJobsDisplay = document.getElementById('selectedJobsDisplay');
+const jobSearch = document.getElementById('jobSearch');
+let selectedJobs = [];
+
+// Initialize Job Carousel
+function initJobCarousel() {
+    jobCarousel.innerHTML = '';
+    jobs.forEach(job => {
+        const jobCard = document.createElement('div');
+        jobCard.className = 'job-card';
+        jobCard.innerHTML = `
+            <img src="${job.image}" alt="${job.name}" loading="lazy">
+            <p>${job.name}</p>
+        `;
+        
+        jobCard.addEventListener('click', () => {
+            toggleJobSelection(job.name, jobCard);
+        });
+        
+        jobCarousel.appendChild(jobCard);
+    });
+}
+
+// Toggle Job Selection
+function toggleJobSelection(jobName, jobCard) {
+    const index = selectedJobs.indexOf(jobName);
+    
+    if (index !== -1) {
+        // Remove if already selected
+        selectedJobs.splice(index, 1);
+        jobCard.classList.remove('selected');
+    } else {
+        // Add new job if less than 3 selected
+        if (selectedJobs.length < 3) {
+            selectedJobs.push(jobName);
+            jobCard.classList.add('selected');
+        } else {
+            alert('You can select a maximum of 3 jobs');
+            return;
+        }
+    }
+    
+    updateSelectedJobsDisplay();
+}
+
+// Update Selected Jobs Display
+function updateSelectedJobsDisplay() {
+    if (selectedJobs.length === 0) {
+        selectedJobsDisplay.innerHTML = '<p>No jobs selected</p>';
+        return;
+    }
+    
+    selectedJobsDisplay.innerHTML = '';
+    selectedJobs.forEach((job, index) => {
+        const tag = document.createElement('div');
+        tag.className = 'selected-job-tag';
+        tag.innerHTML = `
+            ${job}
+            <span class="remove-job" data-job="${job}">
+                <i class="fas fa-times"></i>
+            </span>
+        `;
+        selectedJobsDisplay.appendChild(tag);
+    });
+    
+    // Add remove handlers
+    document.querySelectorAll('.remove-job').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            removeSelectedJob(btn.getAttribute('data-job'));
+        });
+    });
+}
+
+// Remove Selected Job
+function removeSelectedJob(jobName) {
+    selectedJobs = selectedJobs.filter(job => job !== jobName);
+    updateSelectedJobsDisplay();
+    
+    // Update carousel cards
+    document.querySelectorAll('.job-card').forEach(card => {
+        if (card.querySelector('p').textContent === jobName) {
+            card.classList.remove('selected');
+        }
+    });
+}
+
+// Job Search
+jobSearch.addEventListener('input', (e) => {
+    const searchTerm = e.target.value.toLowerCase();
+    document.querySelectorAll('.job-card').forEach(card => {
+        const jobName = card.querySelector('p').textContent.toLowerCase();
+        card.style.display = jobName.includes(searchTerm) ? 'block' : 'none';
+    });
+});
+
+// Carousel Navigation
+document.querySelector('.carousel-btn.next').addEventListener('click', () => {
+    jobCarousel.scrollBy({ left: 150, behavior: 'smooth' });
+});
+
+document.querySelector('.carousel-btn.prev').addEventListener('click', () => {
+    jobCarousel.scrollBy({ left: -150, behavior: 'smooth' });
+});
+
+// Form Submission
+document.getElementById('signupForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    // Validate
+    if (selectedJobs.length === 0) {
+        alert('Please select at least one occupation');
+        return;
+    }
+    
+    if (document.getElementById('password').value !== document.getElementById('confirmPassword').value) {
+        alert('Passwords do not match!');
+        return;
+    }
+    
+    // Show confirmation modal
+    showConfirmationModal();
+});
+
+// Confirmation Modal
+function showConfirmationModal() {
+    const modal = document.getElementById('confirmationModal');
+    const userSummary = document.getElementById('userSummary');
+    
+    // Gather data
+    const formData = {
+        firstName: document.getElementById('firstName').value,
+        lastName: document.getElementById('lastName').value,
+        email: document.getElementById('email').value,
+        dob: document.getElementById('dob').value,
+        phone1: document.getElementById('phone1').value,
+        phone2: document.getElementById('phone2').value,
+        region: document.getElementById('region').value,
+        city: document.getElementById('city').value,
+        jobs: selectedJobs
+    };
+    
+    // Format date
+    const dobDate = new Date(formData.dob);
+    const formattedDob = dobDate.toLocaleDateString('en-US', {
+        year: 'numeric', month: 'long', day: 'numeric'
+    });
+    
+    // Populate summary
+    userSummary.innerHTML = `
+        <p><span>Name:</span> <span>${formData.firstName} ${formData.lastName}</span></p>
+        <p><span>Email:</span> <span>${formData.email}</span></p>
+        <p><span>Date of Birth:</span> <span>${formattedDob}</span></p>
+        <p><span>Primary Phone:</span> <span>+237 ${formData.phone1}</span></p>
+        <p><span>Secondary Phone:</span> <span>${formData.phone2 ? '+237 ' + formData.phone2 : 'Not provided'}</span></p>
+        <p><span>Location:</span> <span>${formData.city}, ${formData.region}</span></p>
+        <p><span>Occupation(s):</span> <span>${formData.jobs.join(', ')}</span></p>
+    `;
+    
+    // Show modal
+    modal.style.display = 'flex';
+    
+    // Modal actions
+    document.getElementById('editInfo').addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+    
+    document.getElementById('confirmSubmit').addEventListener('click', () => {
+        saveUser(formData);
+        modal.style.display = 'none';
+        alert('Account created successfully!');
+        window.location.href = 'admin.html'; // Redirect to admin (for demo)
+    });
+    
+    // Close modal
+    document.querySelector('.close-modal').addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+    
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+}
+
+// Save User to localStorage
+function saveUser(userData) {
+    const user = {
+        id: Date.now(),
+        ...userData,
+        balance: 0,
+        loans: [],
+        posts: [],
+        createdAt: new Date().toISOString()
+    };
+    
+    // Initialize appData if not exists
+    if (!localStorage.getItem('appData')) {
+        localStorage.setItem('appData', JSON.stringify({
+            users: [],
+            posts: [],
+            transactions: [],
+            adminBalance: 200000000
+        }));
+    }
+    
+    const appData = JSON.parse(localStorage.getItem('appData'));
+    appData.users.push(user);
+    localStorage.setItem('appData', JSON.stringify(appData));
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+    initJobCarousel();
+});
+  
+  
+  </script>
+</body>
+</html>

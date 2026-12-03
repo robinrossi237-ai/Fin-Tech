@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | De-Kini Market</title>
+    <link rel="stylesheet" href="fontawesome-free-7.0.0-web/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="de-ki">
+  <style>
+  /* Admin Dashboard Specific Styles */
+.admin-header {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.admin-header .logo h1 {
+    color: white;
+}
+
+.admin-header .nav-links li a {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.admin-header .nav-links li a:hover,
+.admin-header .nav-links li a.active {
+    color: white;
+}
+
+.admin-header .nav-links li a::after {
+    background-color: white;
+}
+
+.admin-badge {
+    background-color: white;
+    color: var(--primary-color);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+}
+
+.admin-dashboard {
+    padding: 2rem 0;
+}
+
+.admin-balance {
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    margin-right: 1rem;
+    color: white;
+}
+
+.admin-balance span {
+    font-size: 0.9rem;
+}
+
+.admin-balance strong {
+    font-size: 1rem;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background-color: var(--card-bg);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: rgba(37, 99, 235, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    color: var(--primary-color);
+}
+
+.stat-info span {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 0.25rem;
+}
+
+.stat-info strong {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.stat-info small {
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+/* Charts */
+.charts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.chart-container {
+    background-color: var(--card-bg);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    height: 300px;
+}
+
+/* Table Controls */
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.search-box {
+    position: relative;
+    width: 300px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+}
+
+.search-box input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.filter-controls select {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Tables */
+.table-responsive {
+    overflow-x: auto;
+    margin-bottom: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    font-weight: 600;
+    background-color: var(--card-bg);
+    position: sticky;
+    top: 0;
+}
+
+tr:hover {
+    background-color: rgba(37, 99, 235, 0.05);
+}
+
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.user-cell img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.status {
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status.active {
+    background-color: #D1FAE5;
+    color: #065F46;
+}
+
+.status.pending {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+.status.completed {
+    background-color: #DBEAFE;
+    color: #1E40AF;
+}
+
+.status.defaulted {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+/* Loan Management */
+.loan-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.loan-tab {
+    padding: 0.75rem 1.5rem;
+    background-color: transparent;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+}
+
+.loan-tab.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.loan-tab:not(.active):hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.loan-content {
+    display: none;
+}
+
+.loan-content.active {
+    display: block;
+}
+
+.loan-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.loan-card {
+    background-color: var(--bg-color);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.loan-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.user-info img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-info h4 {
+    margin-bottom: 0.25rem;
+}
+
+.user-info p {
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+.loan-amount span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    text-align: right;
+}
+
+.loan-amount strong {
+    font-size: 1.25rem;
+    color: var(--primary-color);
+}
+
+.loan-details {
+    margin-bottom: 1.5rem;
+}
+
+.detail {
+    display: flex;
+    margin-bottom: 0.75rem;
+}
+
+.detail span:first-child {
+    width: 100px;
+    color: var(--text-light);
+}
+
+.loan-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.success-btn {
+    background-color: #D1FAE5;
+    color: #065F46;
+    border-color: #D1FAE5;
+}
+
+.success-btn:hover {
+    background-color: #065F46;
+    color: white;
+}
+
+.danger-btn {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+    border-color: #FEE2E2;
+}
+
+.danger-btn:hover {
+    background-color: #B91C1C;
+    color: white;
+}
+
+/* Transaction Filters */
+.transaction-filters {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.filter-group label {
+    font-weight: 600;
+}
+
+/* Reports */
+.report-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.report-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.report-card {
+    background-color: var(--card-bg);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.report-card h4 {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.map-placeholder {
+    height: 300px;
+    background-color: var(--bg-color);
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+}
+
+/* Table Footer */
+.table-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.pagination span {
+    color: var(--text-light);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1200px) {
+    .charts-row,
+    .report-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .transaction-filters {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .loan-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .loan-amount {
+        text-align: left;
+    }
+    
+    .loan-actions {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 576px) {
+    .table-controls {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .search-box {
+        width: 100%;
+    }
+}
+  
+  </style>
+  
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="header admin-header">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-crown"></i><span class="accent" style="color: white;">SOL</span><span class="white">FI</span> <span class="admin-badge">Admin</span></h1>
+            </div>
+            
+            <nav class="navbar">
+                <ul class="nav-links">
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#users">Users</a></li>
+                    <li><a href="#loans">Loans</a></li>
+                    <li><a href="#transactions">Transactions</a></li>
+                    <li><a href="#reports">Reports</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="admin-balance">
+                    <span>Platform Balance:</span>
+                    <strong>200,000,000 XAF</strong>
+                </div>
+                <button class="theme-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i>
+                    <span class="toggle-ball"></span>
+                </button>
+                <button class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Dashboard -->
+    <section class="admin-dashboard">
+        <div class="container">
+            <!-- Dashboard Overview -->
+            <div id="dashboard" class="dashboard-section">
+                <h2><i class="fas fa-tachometer-alt"></i> Dashboard Overview</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span>Total Users</span>
+                            <strong>1,248</strong>
+                            <small>+24 this week</small>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span>Active Loans</span>
+                            <strong>187</strong>
+                            <small>32 pending approval</small>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span>Transactions</span>
+                            <strong>3,456</strong>
+                            <small>1.2M XAF today</small>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span>Total Savings</span>
+                            <strong>45,000,000 XAF</strong>
+                            <small>From 623 users</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="charts-row">
+                    <div class="chart-container">
+                        <canvas id="transactionsChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="loansChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- User Management -->
+            <div id="users" class="dashboard-section">
+                <h2><i class="fas fa-user-cog"></i> User Management</h2>
+                
+                <div class="table-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search users...">
+                    </div>
+                    <div class="filter-controls">
+                        <select>
+                            <option>All Users</option>
+                            <option>Vendors</option>
+                            <option>Buyers</option>
+                            <option>With Loans</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Occupation</th>
+                                <th>Location</th>
+                                <th>Balance</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1001</td>
+                                <td>
+                                    <div class="user-cell">
+                                        <img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="User">
+                                        <span>Jean Mbarga</span>
+                                    </div>
+                                </td>
+                                <td>Plumber, Electrician</td>
+                                <td>Douala</td>
+                                <td>75,000 XAF</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button class="btn small-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="btn small-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="btn small-btn danger"><i class="fas fa-ban"></i></button>
+                                </td>
+                            </tr>
+                            <!-- More user rows... -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="table-footer">
+                    <div class="pagination">
+                        <button class="btn small-btn"><i class="fas fa-chevron-left"></i></button>
+                        <span>Page 1 of 5</span>
+                        <button class="btn small-btn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Loan Management -->
+            <div id="loans" class="dashboard-section">
+                <h2><i class="fas fa-hand-holding-usd"></i> Loan Management</h2>
+                
+                <div class="loan-tabs">
+                    <button class="loan-tab active" data-tab="pending">Pending Approval (12)</button>
+                    <button class="loan-tab" data-tab="active">Active Loans (45)</button>
+                    <button class="loan-tab" data-tab="completed">Completed Loans (130)</button>
+                    <button class="loan-tab" data-tab="defaulted">Defaulted Loans (8)</button>
+                </div>
+                
+                <div class="loan-content active" id="pending">
+                    <div class="loan-cards">
+                        <!-- Pending Loan Card -->
+                        <div class="loan-card">
+                            <div class="loan-header">
+                                <div class="user-info">
+                                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="User">
+                                    <div>
+                                        <h4>Amina Ousman</h4>
+                                        <p>Tailor | Yaoundé</p>
+                                    </div>
+                                </div>
+                                <div class="loan-amount">
+                                    <span>Loan Amount</span>
+                                    <strong>50,000 XAF</strong>
+                                </div>
+                            </div>
+                            
+                            <div class="loan-details">
+                                <div class="detail">
+                                    <span>Requested:</span>
+                                    <span>2 days ago</span>
+                                </div>
+                                <div class="detail">
+                                    <span>Duration:</span>
+                                    <span>3 months</span>
+                                </div>
+                                <div class="detail">
+                                    <span>Purpose:</span>
+                                    <p>"Need to buy new sewing machines and materials"</p>
+                                </div>
+                            </div>
+                            
+                            <div class="loan-actions">
+                                <button class="btn success-btn"><i class="fas fa-check"></i> Approve</button>
+                                <button class="btn danger-btn"><i class="fas fa-times"></i> Reject</button>
+                                <button class="btn secondary-btn"><i class="fas fa-comment"></i> Message</button>
+                            </div>
+                        </div>
+                        <!-- More pending loans... -->
+                    </div>
+                </div>
+                
+                <!-- Other loan tabs content would go here... -->
+            </div>
+            
+            <!-- Transaction Monitoring -->
+            <div id="transactions" class="dashboard-section">
+                <h2><i class="fas fa-exchange-alt"></i> Transaction Monitoring</h2>
+                
+                <div class="transaction-filters">
+                    <div class="filter-group">
+                        <label>Date Range:</label>
+                        <input type="date" id="startDate">
+                        <span>to</span>
+                        <input type="date" id="endDate">
+                    </div>
+                    <div class="filter-group">
+                        <label>Type:</label>
+                        <select>
+                            <option>All Transactions</option>
+                            <option>Purchases</option>
+                            <option>Loan Disbursements</option>
+                            <option>Loan Repayments</option>
+                            <option>Savings</option>
+                            <option>Withdrawals</option>
+                        </select>
+                    </div>
+                    <button class="btn primary-btn">Apply Filters</button>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Date</th>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Amount</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>TXN10045</td>
+                                <td>10 Sep 2023</td>
+                                <td>Client (MTN)</td>
+                                <td>Jean Mbarga</td>
+                                <td>15,000 XAF</td>
+                                <td>Service Payment</td>
+                                <td><span class="status completed">Completed</span></td>
+                            </tr>
+                            <!-- More transactions... -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Reports Section -->
+            <div id="reports" class="dashboard-section">
+                <h2><i class="fas fa-chart-pie"></i> Reports & Analytics</h2>
+                
+                <div class="report-actions">
+                    <button class="btn secondary-btn"><i class="fas fa-download"></i> Export Users</button>
+                    <button class="btn secondary-btn"><i class="fas fa-download"></i> Export Loans</button>
+                    <button class="btn secondary-btn"><i class="fas fa-download"></i> Export Transactions</button>
+                </div>
+                
+                <div class="report-cards">
+                    <div class="report-card">
+                        <h4><i class="fas fa-map-marked-alt"></i> User Locations</h4>
+                        <div class="map-placeholder">
+                            <p>Map visualization would appear here</p>
+                        </div>
+                    </div>
+                    
+                    <div class="report-card">
+                        <h4><i class="fas fa-tags"></i> Popular Services</h4>
+                        <canvas id="servicesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+    <script>
+          // Theme Toggle Functionality
+const themeToggle = document.querySelector('.theme-toggle');
+const body = document.body;
+
+// Check for saved theme preference or use system preference
+const savedTheme = localStorage.getItem('theme') || 
+                  (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+body.setAttribute('data-theme', savedTheme);
+
+themeToggle.addEventListener('click', () => {
+    const currentTheme = body.getAttribute('data-theme');
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    
+    body.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+});
+  // Initialize Admin Dashboard
+document.addEventListener('DOMContentLoaded', () => {
+    // Initialize Charts
+    initCharts();
+    
+    // Loan Tab Switching
+    const loanTabs = document.querySelectorAll('.loan-tab');
+    const loanContents = document.querySelectorAll('.loan-content');
+    
+    loanTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const tabId = tab.getAttribute('data-tab');
+            
+            // Remove active class from all tabs and contents
+            loanTabs.forEach(t => t.classList.remove('active'));
+            loanContents.forEach(c => c.classList.remove('active'));
+            
+            // Add active class to clicked tab and corresponding content
+            tab.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        });
+    });
+    
+    // Sample Loan Approval/Rejection
+    document.querySelectorAll('.loan-actions button').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const card = this.closest('.loan-card');
+            const userName = card.querySelector('.user-info h4').textContent;
+            
+            if (this.classList.contains('success-btn')) {
+                alert(`Loan for ${userName} approved successfully!`);
+                card.remove();
+                updatePendingCount();
+            } else if (this.classList.contains('danger-btn')) {
+                alert(`Loan for ${userName} rejected.`);
+                card.remove();
+                updatePendingCount();
+            }
+        });
+    });
+    
+    function updatePendingCount() {
+        const pendingTab = document.querySelector('.loan-tab[data-tab="pending"]');
+        const pendingCount = document.querySelectorAll('#pending .loan-card').length;
+        pendingTab.textContent = `Pending Approval (${pendingCount})`;
+    }
+    
+    // Initialize DataTables (you would use a library like DataTables in production)
+    // This is just a simple simulation
+    document.querySelectorAll('table').forEach(table => {
+        const headers = table.querySelectorAll('th');
+        headers.forEach(header => {
+            header.addEventListener('click', () => {
+                alert('In a real implementation, this would sort the table column');
+            });
+        });
+    });
+});
+
+// Initialize Charts
+function initCharts() {
+    // Transactions Chart (Line)
+    const transactionsCtx = document.getElementById('transactionsChart').getContext('2d');
+    new Chart(transactionsCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+            datasets: [{
+                label: 'Transactions',
+                data: [120, 190, 170, 220, 300, 280, 350],
+                borderColor: '#3B82F6',
+                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                tension: 0.3,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+    
+    // Loans Chart (Bar)
+    const loansCtx = document.getElementById('loansChart').getContext('2d');
+    new Chart(loansCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Approved', 'Pending', 'Defaulted', 'Repaid'],
+            datasets: [{
+                label: 'Loans',
+                data: [45, 12, 8, 130],
+                backgroundColor: [
+                    'rgba(16, 185, 129, 0.7)',
+                    'rgba(245, 158, 11, 0.7)',
+                    'rgba(239, 68, 68, 0.7)',
+                    'rgba(59, 130, 246, 0.7)'
+                ],
+                borderColor: [
+                    'rgba(16, 185, 129, 1)',
+                    'rgba(245, 158, 11, 1)',
+                    'rgba(239, 68, 68, 1)',
+                    'rgba(59, 130, 246, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+    
+    // Services Chart (Doughnut)
+    const servicesCtx = document.getElementById('servicesChart').getContext('2d');
+    new Chart(servicesCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Plumbing', 'Electrical', 'Tailoring', 'Carpentry', 'Others'],
+            datasets: [{
+                data: [35, 25, 20, 15, 5],
+                backgroundColor: [
+                    '#3B82F6',
+                    '#10B981',
+                    '#F59E0B',
+                    '#6366F1',
+                    '#EC4899'
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'right'
+                }
+            }
+        }
+    });
+}
+  </script>
+</body>
+</html>
